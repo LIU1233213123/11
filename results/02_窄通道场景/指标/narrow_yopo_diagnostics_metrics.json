@@ -1,0 +1,17 @@
+{
+  "method": "YOPO",
+  "scenario": "narrow",
+  "duration_s": 86.048,
+  "path_length_m": 47.352,
+  "minimum_front_distance_m": 1.118,
+  "maximum_speed_mps": 0.676,
+  "p95_acceleration_mps2": 0.331,
+  "p95_jerk_mps3": 0.602,
+  "rms_tracking_error_m": 0.066,
+  "rms_lateral_deviation_m": 1.23,
+  "altitude_range_m": [
+    4.458,
+    8.056
+  ],
+  "goal_reached": true
+}

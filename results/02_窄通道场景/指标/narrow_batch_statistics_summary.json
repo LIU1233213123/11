@@ -1,0 +1,302 @@
+{
+  "trial_count": {
+    "raw": 5,
+    "shield": 5
+  },
+  "methods": {
+    "raw": {
+      "duration_s": {
+        "mean": 86.9904,
+        "std": 4.782474338666132,
+        "ci95": [
+          83.2304,
+          90.58000000000001
+        ]
+      },
+      "min_clearance_m": {
+        "mean": 0.9531283676624298,
+        "std": 0.34828589207367394,
+        "ci95": [
+          0.6746400535106658,
+          1.2316166818141938
+        ]
+      },
+      "lateral_rms_m": {
+        "mean": 1.5406824284008196,
+        "std": 0.2700191394033339,
+        "ci95": [
+          1.3093945645272496,
+          1.7586956850753044
+        ]
+      },
+      "max_altitude_m": {
+        "mean": 8.060407257080078,
+        "std": 0.00818109829442287,
+        "ci95": [
+          8.053338241577148,
+          8.066287612915039
+        ]
+      },
+      "p95_acceleration_mps2": {
+        "mean": 0.3458261250975155,
+        "std": 0.02190065838994868,
+        "ci95": [
+          0.32898193058469993,
+          0.36190869506160295
+        ]
+      },
+      "p95_jerk_mps3": {
+        "mean": 0.49395789983218075,
+        "std": 0.042006811229678344,
+        "ci95": [
+          0.4632696460232273,
+          0.528176622217934
+        ]
+      },
+      "tracking_rms_m": {
+        "mean": 0.063663874553163,
+        "std": 0.001277380394906168,
+        "ci95": [
+          0.0627380781012166,
+          0.06474055566048695
+        ]
+      },
+      "success": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      },
+      "safety_violation": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      }
+    },
+    "shield": {
+      "duration_s": {
+        "mean": 50.089600000000004,
+        "std": 1.2501571101265645,
+        "ci95": [
+          49.2384,
+          51.239999999999995
+        ]
+      },
+      "min_clearance_m": {
+        "mean": 5.60070948600769,
+        "std": 0.6719884978441671,
+        "ci95": [
+          5.064691591262817,
+          6.100107860565186
+        ]
+      },
+      "lateral_rms_m": {
+        "mean": 0.7010234282650452,
+        "std": 0.01521093932567409,
+        "ci95": [
+          0.6903544178698914,
+          0.7127567386276343
+        ]
+      },
+      "max_altitude_m": {
+        "mean": 6.631965160369873,
+        "std": 0.015007703458073856,
+        "ci95": [
+          6.620807838439942,
+          6.6431221008300785
+        ]
+      },
+      "p95_acceleration_mps2": {
+        "mean": 0.9535382566838321,
+        "std": 0.023515251452066593,
+        "ci95": [
+          0.9343307699386069,
+          0.9704998056308716
+        ]
+      },
+      "p95_jerk_mps3": {
+        "mean": 1.086461293148755,
+        "std": 0.07595055632416428,
+        "ci95": [
+          1.028422949738626,
+          1.143309471056605
+        ]
+      },
+      "tracking_rms_m": {
+        "mean": 0.33869131548141096,
+        "std": 0.006394013191438754,
+        "ci95": [
+          0.3329860362483346,
+          0.3420149168695116
+        ]
+      },
+      "success": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      },
+      "safety_violation": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          -2.7755575615628914e-17,
+          0.43449149475208104
+        ]
+      }
+    }
+  },
+  "trials": {
+    "raw": [
+      {
+        "file": "raw_01.csv",
+        "success": true,
+        "duration_s": 93.30000000000001,
+        "path_length_m": 48.05930247191607,
+        "min_clearance_m": 0.6026830673217773,
+        "p05_clearance_m": 1.0297301352024077,
+        "p95_acceleration_mps2": 0.36867819410122393,
+        "p95_jerk_mps3": 0.4901965793771002,
+        "tracking_rms_m": 0.06452205885588858,
+        "lateral_rms_m": 1.8988557887814337,
+        "max_altitude_m": 8.067098617553711,
+        "safety_violation": true
+      },
+      {
+        "file": "raw_02.csv",
+        "success": true,
+        "duration_s": 85.7,
+        "path_length_m": 47.13485689172917,
+        "min_clearance_m": 1.3112778067588806,
+        "p05_clearance_m": 1.4909131705760954,
+        "p95_acceleration_mps2": 0.34395616602187,
+        "p95_jerk_mps3": 0.5095494816791644,
+        "tracking_rms_m": 0.06533966346424325,
+        "lateral_rms_m": 1.4976965649571965,
+        "max_altitude_m": 8.048251152038574,
+        "safety_violation": true
+      },
+      {
+        "file": "raw_03.csv",
+        "success": true,
+        "duration_s": 87.3,
+        "path_length_m": 46.99769541725932,
+        "min_clearance_m": 0.9643755853176117,
+        "p05_clearance_m": 1.5277354478836058,
+        "p95_acceleration_mps2": 0.33817411104312656,
+        "p95_jerk_mps3": 0.460430791205142,
+        "tracking_rms_m": 0.06322491038528341,
+        "lateral_rms_m": 1.5484555295161104,
+        "max_altitude_m": 8.066246032714844,
+        "safety_violation": true
+      },
+      {
+        "file": "raw_04.csv",
+        "success": true,
+        "duration_s": 80.1,
+        "path_length_m": 46.79486247800273,
+        "min_clearance_m": 1.2855761051177979,
+        "p05_clearance_m": 1.6636098086833955,
+        "p95_acceleration_mps2": 0.3142066937795082,
+        "p95_jerk_mps3": 0.452645034164376,
+        "tracking_rms_m": 0.0631617290538164,
+        "lateral_rms_m": 1.61296825928451,
+        "max_altitude_m": 8.064748764038086,
+        "safety_violation": true
+      },
+      {
+        "file": "raw_05.csv",
+        "success": true,
+        "duration_s": 88.552,
+        "path_length_m": 47.29389874017047,
+        "min_clearance_m": 0.6017292737960815,
+        "p05_clearance_m": 1.0226427346467972,
+        "p95_acceleration_mps2": 0.3641154605418484,
+        "p95_jerk_mps3": 0.5569676127351213,
+        "tracking_rms_m": 0.06207101100658339,
+        "lateral_rms_m": 1.1454359994648466,
+        "max_altitude_m": 8.055691719055176,
+        "safety_violation": true
+      }
+    ],
+    "shield": [
+      {
+        "file": "shield_01.csv",
+        "success": true,
+        "duration_s": 52.2,
+        "path_length_m": 47.410137910039566,
+        "min_clearance_m": 4.968552589416504,
+        "p05_clearance_m": 7.880795526504516,
+        "p95_acceleration_mps2": 0.9599755755370701,
+        "p95_jerk_mps3": 1.182946170935254,
+        "tracking_rms_m": 0.3273441726708814,
+        "lateral_rms_m": 0.7238100932363333,
+        "max_altitude_m": 6.647953987121582,
+        "safety_violation": false
+      },
+      {
+        "file": "shield_02.csv",
+        "success": true,
+        "duration_s": 49.75200000000001,
+        "path_length_m": 47.262199754996196,
+        "min_clearance_m": 4.783881425857544,
+        "p05_clearance_m": 7.752050995826721,
+        "p95_acceleration_mps2": 0.9172342328729647,
+        "p95_jerk_mps3": 0.9833488902741503,
+        "tracking_rms_m": 0.3403216051424771,
+        "lateral_rms_m": 0.6961767067145861,
+        "max_altitude_m": 6.6407084465026855,
+        "safety_violation": false
+      },
+      {
+        "file": "shield_03.csv",
+        "success": true,
+        "duration_s": 49.848,
+        "path_length_m": 47.122589563667546,
+        "min_clearance_m": 6.003261089324951,
+        "p05_clearance_m": 7.943034040927888,
+        "p95_acceleration_mps2": 0.960703499628577,
+        "p95_jerk_mps3": 1.0586677817837369,
+        "tracking_rms_m": 0.3425760580865516,
+        "lateral_rms_m": 0.6839515936941327,
+        "max_altitude_m": 6.6382856369018555,
+        "safety_violation": false
+      },
+      {
+        "file": "shield_04.csv",
+        "success": true,
+        "duration_s": 48.848,
+        "path_length_m": 47.00696496555041,
+        "min_clearance_m": 6.001687526702881,
+        "p05_clearance_m": 8.091499471664429,
+        "p95_acceleration_mps2": 0.9813727386183696,
+        "p95_jerk_mps3": 1.1334002960869427,
+        "tracking_rms_m": 0.34150701483983464,
+        "lateral_rms_m": 0.6938460976233027,
+        "max_altitude_m": 6.611603736877441,
+        "safety_violation": false
+      },
+      {
+        "file": "shield_05.csv",
+        "success": true,
+        "duration_s": 49.8,
+        "path_length_m": 47.13377799280569,
+        "min_clearance_m": 6.246164798736572,
+        "p05_clearance_m": 7.969637870788574,
+        "p95_acceleration_mps2": 0.9484052367621791,
+        "p95_jerk_mps3": 1.073943326663691,
+        "tracking_rms_m": 0.34170772666731,
+        "lateral_rms_m": 0.7073326500568706,
+        "max_altitude_m": 6.621273994445801,
+        "safety_violation": false
+      }
+    ]
+  }
+}

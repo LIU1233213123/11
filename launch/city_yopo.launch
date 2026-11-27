@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="false"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="velocity" default="2.0"/>
+  <arg name="visualize" default="false"/>
+  <arg name="yopo_root" default="/home/lcy/YOPO"/>
+  <arg name="record_path" default="/tmp/yopo_run.csv"/>
+  <arg name="world" default="$(find obstacle_avoidance)/launch/city_baseline.world"/>
+  <arg name="goal_x" default="50"/>
+  <arg name="goal_y" default="0"/>
+  <arg name="goal_z" default="5"/>
+  <arg name="adapter_command_topic" default="/yopo/position_command"/>
+
+  <include file="$(find obstacle_avoidance)/launch/city_baseline.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="auto_start" value="false"/>
+    <arg name="run_baseline" value="false"/>
+    <arg name="record_path" value="$(arg record_path)"/>
+    <arg name="world" value="$(arg world)"/>
+  </include>
+
+  <node unless="$(arg visualize)" pkg="obstacle_avoidance" type="yopo_planner_node.py" name="yopo_planner" output="screen"
+        args="--yopo-root $(arg yopo_root) --velocity $(arg velocity) --goal-x $(arg goal_x) --goal-y $(arg goal_y) --goal-z $(arg goal_z)"/>
+  <node if="$(arg visualize)" pkg="obstacle_avoidance" type="yopo_planner_node.py" name="yopo_planner" output="screen"
+        args="--yopo-root $(arg yopo_root) --velocity $(arg velocity) --goal-x $(arg goal_x) --goal-y $(arg goal_y) --goal-z $(arg goal_z) --visualize"/>
+
+  <node pkg="obstacle_avoidance" type="yopo_mavros_adapter.py" name="yopo_mavros_adapter" output="screen">
+    <rosparam file="$(find obstacle_avoidance)/config/yopo.yaml" command="load"/>
+    <param name="auto_start" value="$(arg auto_start)"/>
+    <param name="yopo_module_root" value="$(arg yopo_root)/YOPO"/>
+    <param name="yopo_command_topic" value="$(arg adapter_command_topic)"/>
+  </node>
+</launch>

@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<launch>
+  <env name="GAZEBO_PLUGIN_PATH" value="/home/lcy/catkin_ws/devel/lib:$(optenv GAZEBO_PLUGIN_PATH)"/>
+  <arg name="gui" default="true"/><arg name="paused" default="false"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="coordination_enabled" default="true"/>
+  <arg name="dynamic_perception" default="true"/>
+  <arg name="publish_annotated" default="false"/>
+  <arg name="measurement_delay" default="0.0"/>
+  <arg name="position_noise_std" default="0.0"/>
+  <arg name="velocity_noise_std" default="0.0"/>
+  <arg name="disturbance_seed" default="0"/>
+  <arg name="record_path" default="/tmp/intersection_run.csv"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find obstacle_avoidance)/launch/intersection.world"/>
+    <arg name="gui" value="$(arg gui)"/><arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+  <group ns="iris_0">
+    <include file="$(find px4)/launch/single_vehicle_spawn_xtd.launch">
+      <arg name="x" value="-12"/><arg name="y" value="0"/><arg name="z" value="0.3"/>
+      <arg name="Y" value="-0.7854"/><arg name="vehicle" value="iris"/><arg name="sdf" value="iris_realsense_camera"/>
+      <arg name="mavlink_udp_port" value="18570"/><arg name="mavlink_tcp_port" value="4560"/>
+      <arg name="ID" value="0"/><arg name="ID_in_group" value="0"/>
+    </include>
+    <include file="$(find mavros)/launch/px4.launch">
+      <arg name="fcu_url" value="udp://:24540@localhost:34580"/><arg name="gcs_url" value=""/>
+      <arg name="tgt_system" value="1"/><arg name="tgt_component" value="1"/>
+    </include>
+  </group>
+  <group ns="iris_1">
+    <include file="$(find px4)/launch/single_vehicle_spawn_xtd.launch">
+      <arg name="x" value="0"/><arg name="y" value="-12"/><arg name="z" value="0.3"/>
+      <arg name="Y" value="1.5708"/><arg name="vehicle" value="iris"/><arg name="sdf" value="iris_realsense_camera"/>
+      <arg name="mavlink_udp_port" value="18571"/><arg name="mavlink_tcp_port" value="4561"/>
+      <arg name="ID" value="1"/><arg name="ID_in_group" value="1"/>
+    </include>
+    <include file="$(find mavros)/launch/px4.launch">
+      <arg name="fcu_url" value="udp://:24541@localhost:34581"/><arg name="gcs_url" value=""/>
+      <arg name="tgt_system" value="2"/><arg name="tgt_component" value="1"/>
+    </include>
+  </group>
+  <node pkg="obstacle_avoidance" type="intersection_coordinator.py"
+        name="intersection_coordinator" output="screen">
+    <rosparam file="$(find obstacle_avoidance)/config/intersection.yaml" command="load"/>
+    <param name="auto_start" value="$(arg auto_start)"/>
+    <param name="coordination_enabled" value="$(arg coordination_enabled)"/>
+    <param name="measurement_delay" value="$(arg measurement_delay)"/>
+    <param name="position_noise_std" value="$(arg position_noise_std)"/>
+    <param name="velocity_noise_std" value="$(arg velocity_noise_std)"/>
+    <param name="disturbance_seed" value="$(arg disturbance_seed)"/>
+    <param name="record_path" value="$(arg record_path)"/>
+  </node>
+  <node if="$(arg dynamic_perception)" pkg="obstacle_avoidance" type="dynamic_depth_tracker.py"
+        name="dynamic_depth_tracker" output="screen">
+    <rosparam file="$(find obstacle_avoidance)/config/dynamic_tracker.yaml" command="load"/>
+    <param name="publish_annotated" value="$(arg publish_annotated)"/>
+  </node>
+</launch>
+

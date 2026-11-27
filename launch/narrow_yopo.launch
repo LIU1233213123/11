@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="false"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="velocity" default="1.5"/>
+  <arg name="visualize" default="false"/>
+  <arg name="record_path" default="/tmp/narrow_yopo_run.csv"/>
+  <arg name="safety_filter" default="true"/>
+  <arg name="adapter_command_topic" default="/yopo/corridor_position_command"/>
+
+  <include file="$(find obstacle_avoidance)/launch/city_yopo.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="auto_start" value="$(arg auto_start)"/>
+    <arg name="velocity" value="$(arg velocity)"/>
+    <arg name="visualize" value="$(arg visualize)"/>
+    <arg name="record_path" value="$(arg record_path)"/>
+    <arg name="world" value="$(find obstacle_avoidance)/launch/narrow_corridor.world"/>
+    <arg name="goal_x" value="50"/>
+    <arg name="goal_y" value="0"/>
+    <arg name="goal_z" value="5"/>
+    <arg name="adapter_command_topic" value="$(arg adapter_command_topic)"/>
+  </include>
+
+  <node if="$(arg safety_filter)" pkg="obstacle_avoidance" type="corridor_safety_filter.py"
+        name="corridor_safety_filter" output="screen">
+    <rosparam file="$(find obstacle_avoidance)/config/corridor_safety.yaml" command="load"/>
+  </node>
+</launch>

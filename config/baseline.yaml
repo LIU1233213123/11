@@ -1,0 +1,26 @@
+# All distances are metres; velocities are in the local ENU frame used by MAVROS.
+depth_topic: /iris_0/realsense/depth_camera/depth/image_raw
+state_topic: /iris_0/mavros/state
+pose_topic: /iris_0/mavros/local_position/pose
+setpoint_topic: /iris_0/mavros/setpoint_position/local
+set_mode_service: /iris_0/mavros/set_mode
+arming_service: /iris_0/mavros/cmd/arming
+param_set_service: /iris_0/mavros/param/set
+safe_distance: 3.0
+clear_distance: 3.5
+forward_speed: 1.0
+avoid_speed: 0.8
+recovery_speed: 0.3
+depth_max: 18.0
+depth_min: 0.5
+depth_percentile: 10.0
+center_width_ratio: 0.30
+center_height_ratio: 0.35
+avoid_duration: 2.0
+depth_timeout: 1.0
+auto_start: false
+hold_altitude: 5.0
+goal_x: 45.0
+goal_y: 0.0
+goal_z: 5.0
+record_path: /tmp/obstacle_avoidance_run.csv

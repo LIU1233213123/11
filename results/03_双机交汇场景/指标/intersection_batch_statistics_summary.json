@@ -1,0 +1,220 @@
+{
+  "threshold_m": 2.5,
+  "engineering_validation": true,
+  "methods": {
+    "uncoordinated": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 0,
+      "trials": [
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/uncoordinated_01.csv",
+          "completion_time": 20.248,
+          "minimum_clearance": 0.5645520290812863,
+          "unsafe_exposure": 4.1,
+          "yield_time": 0.0,
+          "throughput": 5.926511260371394,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/uncoordinated_02.csv",
+          "completion_time": 20.552,
+          "minimum_clearance": 0.5848086653429888,
+          "unsafe_exposure": 3.4480000000000004,
+          "yield_time": 0.0,
+          "throughput": 5.838847800700662,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/uncoordinated_03.csv",
+          "completion_time": 19.9,
+          "minimum_clearance": 0.5420994746137344,
+          "unsafe_exposure": 3.751999999999999,
+          "yield_time": 0.0,
+          "throughput": 6.030150753768845,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/uncoordinated_04.csv",
+          "completion_time": 20.400000000000002,
+          "minimum_clearance": 0.46453483696935693,
+          "unsafe_exposure": 3.0,
+          "yield_time": 0.0,
+          "throughput": 5.88235294117647,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/uncoordinated_05.csv",
+          "completion_time": 20.552000000000003,
+          "minimum_clearance": 0.44414506561962336,
+          "unsafe_exposure": 4.1,
+          "yield_time": 0.0,
+          "throughput": 5.838847800700661,
+          "completed": true,
+          "safe": false
+        }
+      ],
+      "completion_time": {
+        "mean": 20.3304,
+        "std": 0.2716,
+        "median": 20.4,
+        "min": 19.9,
+        "max": 20.552
+      },
+      "minimum_clearance": {
+        "mean": 0.52,
+        "std": 0.0623,
+        "median": 0.5421,
+        "min": 0.4441,
+        "max": 0.5848
+      },
+      "unsafe_exposure": {
+        "mean": 3.68,
+        "std": 0.4675,
+        "median": 3.752,
+        "min": 3.0,
+        "max": 4.1
+      },
+      "yield_time": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "throughput": {
+        "mean": 5.9033,
+        "std": 0.0797,
+        "median": 5.8824,
+        "min": 5.8388,
+        "max": 6.0302
+      }
+    },
+    "coordinated": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "trials": [
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/coordinated_01.csv",
+          "completion_time": 30.0,
+          "minimum_clearance": 7.925264069977229,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.352,
+          "throughput": 4.0,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/coordinated_02.csv",
+          "completion_time": 30.0,
+          "minimum_clearance": 7.800462983878961,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.352,
+          "throughput": 4.0,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/coordinated_03.csv",
+          "completion_time": 30.3,
+          "minimum_clearance": 7.863713014889732,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.600000000000001,
+          "throughput": 3.9603960396039604,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/coordinated_04.csv",
+          "completion_time": 30.3,
+          "minimum_clearance": 7.784596894355817,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.600000000000001,
+          "throughput": 3.9603960396039604,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_\u53cc\u673a\u4ea4\u6c47\u573a\u666f/\u539f\u59cb\u6570\u636e/\u6279\u91cf\u8bd5\u9a8c/coordinated_05.csv",
+          "completion_time": 30.152,
+          "minimum_clearance": 7.796741446330026,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.552,
+          "throughput": 3.979835500132661,
+          "completed": true,
+          "safe": true
+        }
+      ],
+      "completion_time": {
+        "mean": 30.1504,
+        "std": 0.15,
+        "median": 30.152,
+        "min": 30.0,
+        "max": 30.3
+      },
+      "minimum_clearance": {
+        "mean": 7.8342,
+        "std": 0.0595,
+        "median": 7.8005,
+        "min": 7.7846,
+        "max": 7.9253
+      },
+      "unsafe_exposure": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "yield_time": {
+        "mean": 9.4912,
+        "std": 0.1286,
+        "median": 9.552,
+        "min": 9.352,
+        "max": 9.6
+      },
+      "throughput": {
+        "mean": 3.9801,
+        "std": 0.0198,
+        "median": 3.9798,
+        "min": 3.9604,
+        "max": 4.0
+      }
+    }
+  },
+  "effects": {
+    "completion_time_mean_difference_coordinated_minus_uncoordinated": {
+      "estimate": 9.82,
+      "bootstrap_95_ci": [
+        9.5992,
+        10.08
+      ]
+    },
+    "minimum_clearance_mean_difference_coordinated_minus_uncoordinated": {
+      "estimate": 7.3141,
+      "bootstrap_95_ci": [
+        7.2497,
+        7.3839
+      ]
+    },
+    "unsafe_exposure_mean_difference_coordinated_minus_uncoordinated": {
+      "estimate": -3.68,
+      "bootstrap_95_ci": [
+        -4.0304,
+        -3.3096
+      ]
+    },
+    "throughput_mean_difference_coordinated_minus_uncoordinated": {
+      "estimate": -1.9232,
+      "bootstrap_95_ci": [
+        -1.9901,
+        -1.8649
+      ]
+    }
+  }
+}

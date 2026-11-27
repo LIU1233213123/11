@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="false"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="record_path" default="/tmp/narrow_baseline_run.csv"/>
+
+  <include file="$(find obstacle_avoidance)/launch/city_baseline.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="auto_start" value="$(arg auto_start)"/>
+    <arg name="run_baseline" value="true"/>
+    <arg name="record_path" value="$(arg record_path)"/>
+    <arg name="world" value="$(find obstacle_avoidance)/launch/narrow_corridor.world"/>
+  </include>
+</launch>

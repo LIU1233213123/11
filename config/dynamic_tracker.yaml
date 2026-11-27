@@ -1,0 +1,15 @@
+depth_topic: /iris_0/realsense/depth_camera/depth/image_raw
+camera_info_topic: /iris_0/realsense/depth_camera/depth/camera_info
+track_topic: /iris_0/dynamic_tracker/track
+annotated_topic: /iris_0/dynamic_tracker/annotated
+minimum_depth: 0.5
+maximum_depth: 18.0
+foreground_margin: 0.55
+background_kernel: 51
+minimum_area: 18
+maximum_area: 1800
+maximum_aspect_ratio: 4.0
+association_gate: 2.5
+track_timeout: 0.8
+publish_annotated: false
+

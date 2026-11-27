@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="narrow_corridor">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://asphalt_plane</uri></include>
+    <physics name="default_physics" default="1" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <!-- The vehicle starts at (-15,-15); the corridor follows local +x. -->
+    <model name="north_wall">
+      <static>true</static><pose>15 -10 5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>70 2 10</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>70 2 10</size></box></geometry>
+          <material><ambient>0.32 0.38 0.44 1</ambient><diffuse>0.32 0.38 0.44 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="south_wall">
+      <static>true</static><pose>15 -20 5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>70 2 10</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>70 2 10</size></box></geometry>
+          <material><ambient>0.44 0.36 0.31 1</ambient><diffuse>0.44 0.36 0.31 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Alternating intrusions force lateral correction while preserving a flyable gap. -->
+    <model name="south_intrusion">
+      <static>true</static><pose>5 -17.5 4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3 3 8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3 3 8</size></box></geometry>
+          <material><ambient>0.72 0.32 0.16 1</ambient><diffuse>0.72 0.32 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="north_intrusion">
+      <static>true</static><pose>20 -12.5 4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3 3 8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3 3 8</size></box></geometry>
+          <material><ambient>0.20 0.48 0.55 1</ambient><diffuse>0.20 0.48 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="south_intrusion_2">
+      <static>true</static><pose>32 -17.5 4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3 3 8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3 3 8</size></box></geometry>
+          <material><ambient>0.54 0.45 0.22 1</ambient><diffuse>0.54 0.45 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

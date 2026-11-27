@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>obstacle_avoidance</name>
+  <version>0.1.0</version>
+  <description>Depth-vision obstacle avoidance baseline for PX4/XTDrone.</description>
+  <maintainer email="liuchy227@mail2.sysu.edu.cn">obstacle avoidance team</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>mavros_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>std_msgs</depend>
+  <export/>
+</package>

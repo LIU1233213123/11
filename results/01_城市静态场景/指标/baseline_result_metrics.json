@@ -1,0 +1,13 @@
+{
+  "duration_s": 68.552,
+  "path_length_m": 63.456,
+  "minimum_front_distance_m": 1.426,
+  "maximum_lateral_deviation_m": 10.952,
+  "obstacle_encounters": 3,
+  "goal_reached": true,
+  "final_position_m": {
+    "x": 44.551,
+    "y": -7.864,
+    "z": 5.049
+  }
+}

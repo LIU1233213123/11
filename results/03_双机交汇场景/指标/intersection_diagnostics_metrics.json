@@ -1,0 +1,21 @@
+{
+  "completion_time_s": 30.152,
+  "nominal_time_s": 20.0,
+  "coordination_delay_s": 10.152,
+  "minimum_3d_separation_m": 7.915,
+  "minimum_horizontal_separation_m": 7.915,
+  "minimum_predicted_cpa_m": 0.402,
+  "yield_time_s": 9.452,
+  "throughput_vehicles_per_min": 3.98,
+  "emergency_triggered": false,
+  "safety_violation": false,
+  "completed": true,
+  "state_duration_s": {
+    "NORMAL": 2.9,
+    "WARNING": 1.0,
+    "YIELD": 9.452,
+    "EMERGENCY": 0.0,
+    "RECOVERY": 16.748,
+    "COMPLETE": 0.052
+  }
+}

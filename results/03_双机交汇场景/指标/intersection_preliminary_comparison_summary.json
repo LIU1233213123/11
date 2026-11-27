@@ -1,0 +1,20 @@
+{
+  "single_run_per_configuration": true,
+  "uncoordinated": {
+    "time": 20.500000000000004,
+    "clearance": 0.668167742133151,
+    "throughput": 5.853658536585365
+  },
+  "coordinated": {
+    "time": 30.152,
+    "clearance": 7.9149342279400425,
+    "throughput": 3.979835500132661
+  },
+  "relative": {
+    "time": 1.4708292682926827,
+    "clearance": 11.84572934136466,
+    "throughput": 0.6798885646059963
+  },
+  "uncoordinated_safety_violation": true,
+  "coordinated_safety_violation": false
+}

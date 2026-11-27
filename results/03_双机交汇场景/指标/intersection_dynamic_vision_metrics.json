@@ -1,0 +1,17 @@
+{
+  "measurement_samples": 36,
+  "track_samples": 77,
+  "first_detection_s": 5.252,
+  "last_detection_s": 8.252,
+  "active_visual_window_s": 3.8,
+  "measurement_coverage_in_active_window": 0.4675,
+  "track_coverage_in_active_window": 1.0,
+  "range_mae_m": 0.67,
+  "range_rmse_m": 0.753,
+  "range_bias_m": -0.67,
+  "mean_confidence": 0.548,
+  "minimum_measured_range_m": 7.139,
+  "maximum_measured_range_m": 9.942,
+  "maximum_absolute_bearing_deg": 29.615,
+  "detections_during_yield": 36
+}

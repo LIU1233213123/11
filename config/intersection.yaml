@@ -1,0 +1,20 @@
+auto_start: false
+coordination_enabled: true
+cruise_speed: 1.2
+takeoff_altitude: 5.0
+takeoff_tolerance: 0.35
+route_length: 24.0
+warning_ttc: 8.0
+warning_cpa: 4.0
+emergency_distance: 2.5
+recovery_clearance: 5.0
+intersection_clear_position: 3.5
+uav0_yaw: -0.7854
+uav1_yaw: 1.5708
+measurement_delay: 0.0
+position_noise_std: 0.0
+velocity_noise_std: 0.0
+disturbance_seed: 0
+command_timeout: 0.5
+record_path: /tmp/intersection_run.csv
+

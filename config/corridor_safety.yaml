@@ -1,0 +1,14 @@
+input_command_topic: /yopo/position_command
+output_command_topic: /yopo/corridor_position_command
+depth_topic: /iris_0/realsense/depth_camera/depth/image_raw
+odom_topic: /iris_0/mavros/local_position/odom
+diagnostics_topic: /corridor_safety/diagnostics
+target_altitude: 5.0
+min_altitude: 4.0
+max_altitude: 6.5
+slow_distance: 4.0
+stop_distance: 1.5
+side_depth_max: 10.0
+max_lateral_offset: 1.2
+max_lateral_velocity: 0.35
+depth_timeout: 0.5

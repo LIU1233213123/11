@@ -1,0 +1,17 @@
+{
+  "method": "YOPO + safety shield",
+  "scenario": "narrow",
+  "duration_s": 48.3,
+  "path_length_m": 47.037,
+  "minimum_front_distance_m": 4.986,
+  "maximum_speed_mps": 1.195,
+  "p95_acceleration_mps2": 0.941,
+  "p95_jerk_mps3": 1.057,
+  "rms_tracking_error_m": 0.343,
+  "rms_lateral_deviation_m": 0.679,
+  "altitude_range_m": [
+    4.399,
+    6.637
+  ],
+  "goal_reached": true
+}

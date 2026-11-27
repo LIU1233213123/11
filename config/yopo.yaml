@@ -1,0 +1,14 @@
+# YOPO runs at a conservative speed for the first PX4/Gazebo integration.
+yopo_command_topic: /yopo/position_command
+state_topic: /iris_0/mavros/state
+pose_topic: /iris_0/mavros/local_position/pose
+setpoint_raw_topic: /iris_0/mavros/setpoint_raw/local
+set_mode_service: /iris_0/mavros/set_mode
+arming_service: /iris_0/mavros/cmd/arming
+param_set_service: /iris_0/mavros/param/set
+takeoff_altitude: 5.0
+takeoff_tolerance: 0.5
+min_altitude: 3.0
+max_altitude: 8.0
+command_timeout: 0.5
+auto_start: false

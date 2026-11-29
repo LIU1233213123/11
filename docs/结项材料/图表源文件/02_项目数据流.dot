@@ -1,51 +1,64 @@
 digraph DataFlow {
-  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.38, ranksep=0.55,
-         fontname="Noto Sans CJK SC", label="视觉避障系统数据流与闭环控制关系",
-         labelloc=t, fontsize=22, fontcolor="#17324d"];
-  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=10.5,
-        color="#425466", penwidth=1.15, margin="0.15,0.09"];
-  edge [color="#5f7182", penwidth=1.2, arrowsize=0.72, fontname="Noto Sans CJK SC", fontsize=8.5];
+  graph [bgcolor="white", pad=0.25, fontname="Noto Sans CJK SC", fontsize=23,
+         label="视觉避障系统数据流：在线控制闭环、同步记录与离线评测", labelloc=t, fontcolor="#17324D"];
+  node [shape=plain, fontname="Noto Sans CJK SC"];
 
-  world [label="Gazebo世界\n建筑物/通道/双机", fillcolor="#dcecf4"];
-  camera [label="RealSense前向深度相机\n/depth/image_raw", fillcolor="#d9efe7"];
-  simstate [label="PX4 SITL仿真状态\n姿态、位置、速度", fillcolor="#dcecf4"];
+  lanes [label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0">
+      <TR><TD COLSPAN="7" HEIGHT="18"></TD></TR>
 
-  preprocess [label="深度预处理\nROI、异常值、百分位距离", fillcolor="#d9efe7"];
-  foreground [label="动态前景提取\n背景估计、连通域", fillcolor="#d9efe7"];
-  kalman [label="Kalman跟踪\n距离、变化率、TTC、置信度", fillcolor="#d9efe7"];
+      <TR>
+        <TD COLSPAN="7" ALIGN="LEFT" CELLPADDING="8" BGCOLOR="#284B63"><FONT COLOR="white"><B>A  在线控制闭环（ROS + MAVROS + PX4，连续运行）</B></FONT></TD>
+      </TR>
+      <TR>
+        <TD BORDER="1" COLOR="#8EADBF" BGCOLOR="#EEF5F8" CELLPADDING="14"><B>① 场景与输入</B><BR/><FONT POINT-SIZE="10">Gazebo几何/动力学<BR/>深度图 + MAVROS里程计</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#83B6A5" BGCOLOR="#EEF8F4" CELLPADDING="14"><B>② 感知与估计</B><BR/><FONT POINT-SIZE="10">深度ROI · 前景聚类 · Kalman<BR/>净空 · 方位 · TTC/CPA</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#D5A365" BGCOLOR="#FFF7EE" CELLPADDING="14"><B>③ 规划与协调</B><BR/><FONT POINT-SIZE="10">反应式基线 · YOPO<BR/>TTC/CPA优先权状态机</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#C08A95" BGCOLOR="#FBF2F3" CELLPADDING="14"><B>④ 安全约束</B><BR/><FONT POINT-SIZE="10">净空限速 · 高度包络<BR/>悬停 · 恢复 · 超时保护</FONT></TD>
+      </TR>
+      <TR><TD COLSPAN="7" ALIGN="RIGHT" CELLPADDING="6"><FONT COLOR="#607589">↓ 候选指令进入飞控执行</FONT></TD></TR>
+      <TR>
+        <TD BORDER="1" COLOR="#8EADBF" BGCOLOR="#EEF5F8" CELLPADDING="12"><B>⑦ 闭环反馈</B><BR/><FONT POINT-SIZE="10">更新深度图与飞行状态<BR/>进入下一控制周期</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">←</FONT></TD>
+        <TD BORDER="1" COLOR="#8EADBF" BGCOLOR="#EEF5F8" CELLPADDING="12"><B>⑥ PX4 Offboard</B><BR/><FONT POINT-SIZE="10">姿态与位置控制<BR/>执行结果写回仿真</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">←</FONT></TD>
+        <TD BORDER="1" COLOR="#C08A95" BGCOLOR="#FBF2F3" CELLPADDING="12"><B>⑤ MAVROS适配</B><BR/><FONT POINT-SIZE="10">坐标转换 · 幅值限制<BR/>位置/速度设定值</FONT></TD>
+        <TD COLSPAN="2"></TD>
+      </TR>
 
-  selector [shape=diamond, label="场景/算法选择", fillcolor="#fff2df"];
-  reactive [label="反应式基线", fillcolor="#fde8cf"];
-  yopo [label="YOPO局部规划器", fillcolor="#fde8cf"];
-  safety [label="窄通道安全过滤", fillcolor="#fde8cf"];
-  coord [label="TTC/CPA多机协调\n风险预测与状态机", fillcolor="#fde8cf"];
-  adapter [label="MAVROS适配器\n坐标/限幅/失联保护", fillcolor="#fde8cf"];
-  offboard [label="PX4 Offboard控制\n位置/速度设定值", fillcolor="#dcecf4"];
-  dynamics [label="飞行动力学更新", fillcolor="#dcecf4"];
+      <TR><TD COLSPAN="7" HEIGHT="22"></TD></TR>
+      <TR>
+        <TD COLSPAN="7" ALIGN="LEFT" CELLPADDING="8" BGCOLOR="#59487A"><FONT COLOR="white"><B>B  同步旁路记录（20 Hz，不改变在线控制结果）</B></FONT></TD>
+      </TR>
+      <TR>
+        <TD BORDER="1" COLOR="#A797C2" BGCOLOR="#F6F3FA" CELLPADDING="13"><B>感知字段</B><BR/><FONT POINT-SIZE="10">深度 · 视觉目标 · 置信度</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#80709E" POINT-SIZE="20">＋</FONT></TD>
+        <TD BORDER="1" COLOR="#A797C2" BGCOLOR="#F6F3FA" CELLPADDING="13"><B>决策字段</B><BR/><FONT POINT-SIZE="10">设定值 · 状态机 · TTC/CPA</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#80709E" POINT-SIZE="20">＋</FONT></TD>
+        <TD BORDER="1" COLOR="#A797C2" BGCOLOR="#F6F3FA" CELLPADDING="13"><B>执行真值</B><BR/><FONT POINT-SIZE="10">位姿 · 速度 · 双机间距</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#80709E" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#A797C2" BGCOLOR="#ECE6F4" CELLPADDING="13"><B>时间对齐CSV</B><BR/><FONT POINT-SIZE="10">每次试验独立保存</FONT></TD>
+      </TR>
 
-  record [label="20 Hz统一记录器", fillcolor="#e8e0f2"];
-  csv [label="原始CSV", fillcolor="#e8e0f2"];
-  analysis [label="统计分析\n重复试验/置信区间/消融", fillcolor="#e8e0f2"];
-  figure [label="学术图表与报告", fillcolor="#e8e0f2"];
+      <TR><TD COLSPAN="7" HEIGHT="22"></TD></TR>
+      <TR>
+        <TD COLSPAN="7" ALIGN="LEFT" CELLPADDING="8" BGCOLOR="#286A5D"><FONT COLOR="white"><B>C  离线评测与科研输出（批量试验完成后）</B></FONT></TD>
+      </TR>
+      <TR>
+        <TD BORDER="1" COLOR="#83B6A5" BGCOLOR="#EEF8F4" CELLPADDING="13"><B>数据质量检查</B><BR/><FONT POINT-SIZE="10">完成/超时判据 · 缺失值</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#83B6A5" BGCOLOR="#EEF8F4" CELLPADDING="13"><B>指标计算</B><BR/><FONT POINT-SIZE="10">净空 · 时间 · 轨迹 · 感知误差</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#83B6A5" BGCOLOR="#EEF8F4" CELLPADDING="13"><B>统计推断</B><BR/><FONT POINT-SIZE="10">均值/标准差 · ECDF<BR/>Bootstrap · Wilson区间</FONT></TD>
+        <TD CELLPADDING="7"><FONT COLOR="#607589" POINT-SIZE="20">→</FONT></TD>
+        <TD BORDER="1" COLOR="#83B6A5" BGCOLOR="#E2F2EC" CELLPADDING="13"><B>可审计成果</B><BR/><FONT POINT-SIZE="10">JSON · PNG · 矢量PDF<BR/>中文结论与复现命令</FONT></TD>
+      </TR>
 
-  world -> camera [label="渲染深度"];
-  world -> simstate [label="碰撞与物理"];
-  camera -> preprocess;
-  preprocess -> foreground -> kalman;
-  preprocess -> selector;
-  simstate -> selector [label="里程计"];
-  selector -> reactive;
-  selector -> yopo;
-  selector -> coord;
-  yopo -> safety;
-  reactive -> adapter;
-  safety -> adapter;
-  coord -> adapter;
-  kalman -> coord [label="视觉评价字段", style=dashed];
-  adapter -> offboard -> dynamics -> simstate;
-  simstate -> record;
-  preprocess -> record [label="净空"];
-  kalman -> record [label="目标轨迹"];
-  adapter -> record [label="设定值"];
-  record -> csv -> analysis -> figure;
+      <TR><TD COLSPAN="7" HEIGHT="18"></TD></TR>
+      <TR><TD COLSPAN="7" BORDER="1" COLOR="#7DAD9D" BGCOLOR="#EEF8F4" CELLPADDING="9"><FONT COLOR="#244D43"><B>数据原则：控制链与评测链解耦 · 使用仿真真值评价受扰决策 · 失败与超时样本不删除</B></FONT></TD></TR>
+    </TABLE>
+  >];
 }

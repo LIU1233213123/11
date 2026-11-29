@@ -1,32 +1,62 @@
-digraph Validation {
-  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.55,
-         fontname="Noto Sans CJK SC", label="三类典型场景与分层实验验证体系",
-         labelloc=t, fontsize=22, fontcolor="#17324d"];
-  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=10.5,
-        color="#425466", penwidth=1.15, margin="0.16,0.10"];
-  edge [color="#657789", penwidth=1.2, arrowsize=0.72, fontname="Noto Sans CJK SC", fontsize=9];
+digraph ValidationMatrix {
+  graph [rankdir=TB, bgcolor="white", pad=0.22, nodesep=0.42, ranksep=0.48, splines=ortho,
+         fontname="Noto Sans CJK SC", fontsize=22, label="三类典型场景的分层实验设计与证据体系", labelloc=t, fontcolor="#17324D"];
+  node [fontname="Noto Sans CJK SC", fontcolor="#203040"];
+  edge [color="#607589", penwidth=1.2, arrowsize=0.68, fontname="Noto Sans CJK SC", fontsize=8.5];
 
-  objective [label="总体目标：复杂城市低空环境中的视觉自主避障与安全有序通行", fillcolor="#17324d", fontcolor="white"];
-  city [label="场景一：城市静态建筑\n反应式基线 vs YOPO\n各3次重复", fillcolor="#dcecf4"];
-  corridor [label="场景二：窄通道\n纯YOPO vs YOPO+安全过滤器\n各5次重复", fillcolor="#d9efe7"];
-  intersection [label="场景三：双机交汇\n无协调 vs TTC/CPA协调\n各5次重复", fillcolor="#fde8cf"];
-  vision [label="动态视觉子实验\n深度前景+Kalman跟踪\n5次重复", fillcolor="#f5e0e7"];
-  robust [label="扰动鲁棒性子实验\n延迟+位置/速度噪声\n中等/强扰动各5次", fillcolor="#e8e0f2"];
+  matrix [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="12" COLOR="#90A4B5">
+      <TR>
+        <TD BGCOLOR="#17324D"><FONT COLOR="white"><B>验证层级</B></FONT></TD>
+        <TD BGCOLOR="#17324D"><FONT COLOR="white"><B>城市静态建筑</B></FONT></TD>
+        <TD BGCOLOR="#17324D"><FONT COLOR="white"><B>窄通道</B></FONT></TD>
+        <TD BGCOLOR="#17324D"><FONT COLOR="white"><B>双机交汇</B></FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#E9F0F4"><B>核心问题</B></TD>
+        <TD BGCOLOR="#F4F8FA">视觉规划能否完成<BR/>城市长航程避障？</TD>
+        <TD BGCOLOR="#F2F8F5">受限空间能否兼顾<BR/>净空、居中与效率？</TD>
+        <TD BGCOLOR="#FFF7EE">多机能否预测冲突<BR/>并实现有序让行？</TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#E9F0F4"><B>对照方法</B></TD>
+        <TD BGCOLOR="#F4F8FA">深度反应式基线<BR/>vs YOPO</TD>
+        <TD BGCOLOR="#F2F8F5">纯YOPO<BR/>vs YOPO + 安全过滤</TD>
+        <TD BGCOLOR="#FFF7EE">无协调<BR/>vs TTC/CPA协调</TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#E9F0F4"><B>正式重复</B></TD>
+        <TD BGCOLOR="#F4F8FA"><B>3 + 3次</B></TD>
+        <TD BGCOLOR="#F2F8F5"><B>5 + 5次</B></TD>
+        <TD BGCOLOR="#FFF7EE"><B>5 + 5次</B></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#E9F0F4"><B>核心指标</B></TD>
+        <TD BGCOLOR="#F4F8FA">完成率 · 最小净空<BR/>完成时间 · 轨迹误差</TD>
+        <TD BGCOLOR="#F2F8F5">安全率 · 净空ECDF<BR/>高度包络 · 控制平滑性</TD>
+        <TD BGCOLOR="#FFF7EE">双机间距 · 危险暴露<BR/>让行时间 · 吞吐率</TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#E9F0F4"><B>关键结论</B></TD>
+        <TD BGCOLOR="#F4F8FA">YOPO净空更大；<BR/>存在1次超时</TD>
+        <TD BGCOLOR="#F2F8F5">过滤后安全率0/5→5/5；<BR/>时间86.99→50.09 s</TD>
+        <TD BGCOLOR="#FFF7EE">协调后安全率0/5→5/5；<BR/>净空0.52→7.83 m</TD>
+      </TR>
+    </TABLE>
+  >];
 
-  safety [label="安全性\n最小净空、安全率、\n危险暴露时间、TTC/CPA", fillcolor="#eef5f9"];
-  efficiency [label="效率性\n完成率、完成时间、\n路径长度、吞吐率、让行时间", fillcolor="#eef8f4"];
-  control [label="控制品质\n轨迹误差、横向RMS、\n加速度/jerk、高度包络", fillcolor="#fff7ed"];
-  perception [label="感知品质\n检测覆盖、轨迹保持率、\n测距MAE/RMSE、置信度", fillcolor="#faf0f4"];
-  statistics [label="统计可信度\n重复试验、均值/标准差、\nBootstrap、ECDF、Wilson区间", fillcolor="#f5f1fa"];
-  evidence [label="证据链\nCSV原始数据 → JSON指标 → PNG/PDF图表 → 中文结论", fillcolor="#17324d", fontcolor="white"];
-
-  objective -> {city corridor intersection};
-  intersection -> {vision robust};
-  city -> {safety efficiency control};
-  corridor -> {safety efficiency control};
-  intersection -> {safety efficiency};
-  vision -> perception;
-  robust -> safety;
-  {safety efficiency control perception} -> statistics;
-  statistics -> evidence;
+  vision [shape=box, style="rounded,filled", color="#C38FA1", fillcolor="#FAF0F4", penwidth=1.2,
+          label="动态视觉子实验\n深度前景 + Kalman跟踪 · 5次\n检测覆盖率47.9% · 轨迹保持率98.7% · RMSE 0.737 m"];
+  robust [shape=box, style="rounded,filled", color="#A797C2", fillcolor="#F5F1FA", penwidth=1.2,
+          label="扰动鲁棒性子实验\n延迟 + 位置/速度噪声 · 中等/强扰动各5次\n两种配置均5/5安全完成"];
+  stats [shape=box, style="rounded,filled", color="#7DAD9D", fillcolor="#EEF8F4", penwidth=1.2,
+         label="统一统计规范\n保留失败/超时样本 · 均值与标准差 · ECDF · Bootstrap · Wilson区间"];
+  evidence [shape=box, style="rounded,filled", color="#17324D", fillcolor="#17324D", fontcolor="white", penwidth=1.2,
+            label="可审计证据链：原始CSV  →  指标JSON  →  PNG/矢量PDF  →  中文报告与复现命令"];
+  {rank=same; vision; robust;}
+  matrix -> vision [label="感知能力扩展"];
+  matrix -> robust [label="控制鲁棒性扩展"];
+  vision -> stats;
+  robust -> stats;
+  stats -> evidence;
 }

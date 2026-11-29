@@ -11,7 +11,7 @@
 - `results/`：按场景整理的原始数据、图表和指标。
 - `docs/`：成果分类说明和手动截图指南。
 
-详细成果位置见[成果分类说明](docs/成果分类说明.md)，最终手动截图流程见[手动仿真与截图指南](docs/手动仿真与截图指南.md)。
+详细成果位置见[成果分类说明](docs/成果分类说明.md)，最终手动截图流程见[手动仿真与截图指南](docs/手动仿真与截图指南.md)。城市场景批量结果见[城市静态重复试验结果](docs/城市静态重复试验结果.md)。
 
 ## 二、编译与环境检查
 
@@ -68,6 +68,20 @@ roslaunch obstacle_avoidance city_yopo.launch auto_start:=true
 ```
 
 无界面运行时增加`gui:=false`。YOPO适配器限制飞行高度为3至8米；命令超过0.5秒未更新时，飞行器保持最后一个有效目标，不继续盲飞。已有结果位于`results/01_城市静态场景/`。
+
+运行城市静态场景的基线/YOPO重复试验并生成统计图：
+
+```bash
+cd ~/catkin_ws/src/obstacle_avoidance
+python3 tools/run_city_batch.py --runs 3 --methods baseline yopo \
+  --output-dir 'results/01_城市静态场景/原始数据/批量试验' --timeout 180
+python3 tools/plot_city_batch.py \
+  'results/01_城市静态场景/原始数据/批量试验' \
+  --output 'results/01_城市静态场景/图表/city_batch_statistics.png' \
+  --summary-output 'results/01_城市静态场景/指标/city_batch_statistics_summary.json'
+```
+
+当前城市批量结果为：基线3/3完成，YOPO 2/3完成、1次超时。超时记录保留在原始数据中，并在统计图和中文结果说明中明确标注。
 
 ## 四、窄通道场景
 

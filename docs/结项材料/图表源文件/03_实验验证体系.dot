@@ -1,0 +1,32 @@
+digraph Validation {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.55,
+         fontname="Noto Sans CJK SC", label="三类典型场景与分层实验验证体系",
+         labelloc=t, fontsize=22, fontcolor="#17324d"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=10.5,
+        color="#425466", penwidth=1.15, margin="0.16,0.10"];
+  edge [color="#657789", penwidth=1.2, arrowsize=0.72, fontname="Noto Sans CJK SC", fontsize=9];
+
+  objective [label="总体目标：复杂城市低空环境中的视觉自主避障与安全有序通行", fillcolor="#17324d", fontcolor="white"];
+  city [label="场景一：城市静态建筑\n反应式基线 vs YOPO\n各3次重复", fillcolor="#dcecf4"];
+  corridor [label="场景二：窄通道\n纯YOPO vs YOPO+安全过滤器\n各5次重复", fillcolor="#d9efe7"];
+  intersection [label="场景三：双机交汇\n无协调 vs TTC/CPA协调\n各5次重复", fillcolor="#fde8cf"];
+  vision [label="动态视觉子实验\n深度前景+Kalman跟踪\n5次重复", fillcolor="#f5e0e7"];
+  robust [label="扰动鲁棒性子实验\n延迟+位置/速度噪声\n中等/强扰动各5次", fillcolor="#e8e0f2"];
+
+  safety [label="安全性\n最小净空、安全率、\n危险暴露时间、TTC/CPA", fillcolor="#eef5f9"];
+  efficiency [label="效率性\n完成率、完成时间、\n路径长度、吞吐率、让行时间", fillcolor="#eef8f4"];
+  control [label="控制品质\n轨迹误差、横向RMS、\n加速度/jerk、高度包络", fillcolor="#fff7ed"];
+  perception [label="感知品质\n检测覆盖、轨迹保持率、\n测距MAE/RMSE、置信度", fillcolor="#faf0f4"];
+  statistics [label="统计可信度\n重复试验、均值/标准差、\nBootstrap、ECDF、Wilson区间", fillcolor="#f5f1fa"];
+  evidence [label="证据链\nCSV原始数据 → JSON指标 → PNG/PDF图表 → 中文结论", fillcolor="#17324d", fontcolor="white"];
+
+  objective -> {city corridor intersection};
+  intersection -> {vision robust};
+  city -> {safety efficiency control};
+  corridor -> {safety efficiency control};
+  intersection -> {safety efficiency};
+  vision -> perception;
+  robust -> safety;
+  {safety efficiency control perception} -> statistics;
+  statistics -> evidence;
+}

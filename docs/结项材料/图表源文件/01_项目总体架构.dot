@@ -1,0 +1,60 @@
+digraph ProjectArchitecture {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.55,
+         fontname="Noto Sans CJK SC", label="面向低空经济的城市无人机视觉避障项目总体架构",
+         labelloc=t, fontsize=22, fontcolor="#17324d"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=11,
+        color="#425466", penwidth=1.2, margin="0.16,0.10"];
+  edge [color="#66788a", penwidth=1.25, arrowsize=0.75, fontname="Noto Sans CJK SC", fontsize=9];
+
+  subgraph cluster_platform {
+    label="仿真与飞控平台层"; color="#9db7cc"; style="rounded,filled"; fillcolor="#eef5f9";
+    gazebo [label="Gazebo 11\n城市/窄通道/交汇场景", fillcolor="#dcecf4"];
+    px4 [label="PX4 1.13.2 SITL\n姿态与位置控制", fillcolor="#dcecf4"];
+    xt [label="XTDrone + ROS Noetic\n多机命名空间与启动框架", fillcolor="#dcecf4"];
+    mavros [label="MAVROS\n状态、里程计、Offboard指令", fillcolor="#dcecf4"];
+    gazebo -> px4 [label="动力学/传感器"];
+    px4 -> mavros [dir=both, label="MAVLink"];
+    xt -> gazebo [label="模型与launch"];
+  }
+
+  subgraph cluster_perception {
+    label="视觉感知层"; color="#98c6b5"; style="rounded,filled"; fillcolor="#eef8f4";
+    depth [label="前向深度相机\n中心区域/深度图", fillcolor="#d9efe7"];
+    static [label="静态障碍感知\n深度阈值与空间采样", fillcolor="#d9efe7"];
+    dynamic [label="动态目标感知\n前景聚类 + Kalman跟踪", fillcolor="#d9efe7"];
+    depth -> static;
+    depth -> dynamic;
+  }
+
+  subgraph cluster_decision {
+    label="规划、决策与安全层"; color="#e0b37e"; style="rounded,filled"; fillcolor="#fff7ed";
+    baseline [label="反应式静态基线\n距离<3 m向右避障", fillcolor="#fde8cf"];
+    yopo [label="YOPO视觉规划\n深度图到局部轨迹", fillcolor="#fde8cf"];
+    shield [label="窄通道安全过滤器\n限速/横向平衡/高度包络", fillcolor="#fde8cf"];
+    ttc [label="双机TTC/CPA协调器\nNORMAL→WARNING→YIELD\n→RECOVERY→COMPLETE", fillcolor="#fde8cf"];
+    fallback [label="安全回退机制\n悬停、让行、恢复与超时保护", fillcolor="#fde8cf"];
+    yopo -> shield;
+    ttc -> fallback;
+  }
+
+  subgraph cluster_eval {
+    label="记录、评测与成果层"; color="#b4a6cc"; style="rounded,filled"; fillcolor="#f5f1fa";
+    recorder [label="统一CSV记录\n位姿/速度/深度/指令/状态", fillcolor="#e8e0f2"];
+    metrics [label="安全与效率指标\n完成率、最小净空、TTC、\n通行时间、轨迹误差", fillcolor="#e8e0f2"];
+    stats [label="重复试验统计\nBootstrap、ECDF、Wilson区间", fillcolor="#e8e0f2"];
+    outputs [label="PNG + 矢量PDF + JSON\n中文报告与可复现流程", fillcolor="#e8e0f2"];
+    recorder -> metrics -> stats -> outputs;
+  }
+
+  gazebo -> depth [label="深度图像"];
+  static -> baseline;
+  static -> yopo;
+  dynamic -> ttc [label="辅助感知评价", style=dashed];
+  mavros -> ttc [label="双机真值状态"];
+  baseline -> mavros [label="位置/速度设定值"];
+  shield -> mavros [label="安全约束指令"];
+  fallback -> mavros [label="协调控制指令"];
+  mavros -> recorder [label="飞行状态"];
+  depth -> recorder [label="障碍距离"];
+  ttc -> recorder [label="风险与状态"];
+}

@@ -1,0 +1,51 @@
+digraph DataFlow {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.38, ranksep=0.55,
+         fontname="Noto Sans CJK SC", label="视觉避障系统数据流与闭环控制关系",
+         labelloc=t, fontsize=22, fontcolor="#17324d"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=10.5,
+        color="#425466", penwidth=1.15, margin="0.15,0.09"];
+  edge [color="#5f7182", penwidth=1.2, arrowsize=0.72, fontname="Noto Sans CJK SC", fontsize=8.5];
+
+  world [label="Gazebo世界\n建筑物/通道/双机", fillcolor="#dcecf4"];
+  camera [label="RealSense前向深度相机\n/depth/image_raw", fillcolor="#d9efe7"];
+  simstate [label="PX4 SITL仿真状态\n姿态、位置、速度", fillcolor="#dcecf4"];
+
+  preprocess [label="深度预处理\nROI、异常值、百分位距离", fillcolor="#d9efe7"];
+  foreground [label="动态前景提取\n背景估计、连通域", fillcolor="#d9efe7"];
+  kalman [label="Kalman跟踪\n距离、变化率、TTC、置信度", fillcolor="#d9efe7"];
+
+  selector [shape=diamond, label="场景/算法选择", fillcolor="#fff2df"];
+  reactive [label="反应式基线", fillcolor="#fde8cf"];
+  yopo [label="YOPO局部规划器", fillcolor="#fde8cf"];
+  safety [label="窄通道安全过滤", fillcolor="#fde8cf"];
+  coord [label="TTC/CPA多机协调\n风险预测与状态机", fillcolor="#fde8cf"];
+  adapter [label="MAVROS适配器\n坐标/限幅/失联保护", fillcolor="#fde8cf"];
+  offboard [label="PX4 Offboard控制\n位置/速度设定值", fillcolor="#dcecf4"];
+  dynamics [label="飞行动力学更新", fillcolor="#dcecf4"];
+
+  record [label="20 Hz统一记录器", fillcolor="#e8e0f2"];
+  csv [label="原始CSV", fillcolor="#e8e0f2"];
+  analysis [label="统计分析\n重复试验/置信区间/消融", fillcolor="#e8e0f2"];
+  figure [label="学术图表与报告", fillcolor="#e8e0f2"];
+
+  world -> camera [label="渲染深度"];
+  world -> simstate [label="碰撞与物理"];
+  camera -> preprocess;
+  preprocess -> foreground -> kalman;
+  preprocess -> selector;
+  simstate -> selector [label="里程计"];
+  selector -> reactive;
+  selector -> yopo;
+  selector -> coord;
+  yopo -> safety;
+  reactive -> adapter;
+  safety -> adapter;
+  coord -> adapter;
+  kalman -> coord [label="视觉评价字段", style=dashed];
+  adapter -> offboard -> dynamics -> simstate;
+  simstate -> record;
+  preprocess -> record [label="净空"];
+  kalman -> record [label="目标轨迹"];
+  adapter -> record [label="设定值"];
+  record -> csv -> analysis -> figure;
+}

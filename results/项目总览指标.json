@@ -1,0 +1,550 @@
+{
+  "city": {
+    "baseline": {
+      "trials": [
+        {
+          "file": "baseline_01.csv",
+          "success": true,
+          "duration_s": 53.2,
+          "final_x_m": 45.03364562988281,
+          "path_length_m": 51.20898362974266,
+          "min_clearance_m": 2.1790930032730103,
+          "p05_clearance_m": 2.858245325088501,
+          "p95_acceleration_mps2": 0.61268320503249,
+          "tracking_rms_m": 1.0168701864907133,
+          "lateral_rms_m": 2.1973148450282314,
+          "max_altitude_m": 5.122830867767334,
+          "safety_violation": true
+        },
+        {
+          "file": "baseline_02.csv",
+          "success": true,
+          "duration_s": 53.3,
+          "final_x_m": 45.0009651184082,
+          "path_length_m": 51.31667234261491,
+          "min_clearance_m": 1.7559245824813843,
+          "p05_clearance_m": 2.306962323188782,
+          "p95_acceleration_mps2": 0.6115957804367733,
+          "tracking_rms_m": 1.0113608089666999,
+          "lateral_rms_m": 2.287709133093602,
+          "max_altitude_m": 5.112425804138184,
+          "safety_violation": true
+        },
+        {
+          "file": "baseline_03.csv",
+          "success": true,
+          "duration_s": 53.099999999999994,
+          "final_x_m": 45.03046798706055,
+          "path_length_m": 51.179323919134674,
+          "min_clearance_m": 2.188201069831848,
+          "p05_clearance_m": 2.78708256483078,
+          "p95_acceleration_mps2": 0.6233030977816134,
+          "tracking_rms_m": 1.0222705730680166,
+          "lateral_rms_m": 2.1726354109121306,
+          "max_altitude_m": 5.134105682373047,
+          "safety_violation": true
+        }
+      ],
+      "success": {
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.43849391955098227,
+          1.0
+        ]
+      },
+      "safety_rate": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.5615060804490177
+        ]
+      },
+      "duration_s": {
+        "mean": 53.199999999999996,
+        "std": 0.10000000000000142
+      },
+      "path_length_m": {
+        "mean": 51.23499329716409,
+        "std": 0.07227395421350642
+      },
+      "min_clearance_m": {
+        "mean": 2.041072885195414,
+        "std": 0.24698766188744953
+      },
+      "final_x_m": {
+        "mean": 45.02169291178385,
+        "std": 0.018020971592681578
+      },
+      "tracking_rms_m": {
+        "mean": 1.0168338561751433,
+        "std": 0.005454972786867669
+      }
+    },
+    "yopo": {
+      "trials": [
+        {
+          "file": "yopo_01.csv",
+          "success": true,
+          "duration_s": 70.30000000000001,
+          "final_x_m": 48.00336837768555,
+          "path_length_m": 51.020855071352145,
+          "min_clearance_m": 4.890279054641724,
+          "p05_clearance_m": 6.7305522680282595,
+          "p95_acceleration_mps2": 0.35599135688334005,
+          "tracking_rms_m": 0.06852462448956048,
+          "lateral_rms_m": 2.4067589326964303,
+          "max_altitude_m": 8.080540657043457,
+          "safety_violation": false
+        },
+        {
+          "file": "yopo_02.csv",
+          "success": false,
+          "duration_s": 143.6,
+          "final_x_m": 45.96683120727539,
+          "path_length_m": 51.13000242718496,
+          "min_clearance_m": 5.038918733596802,
+          "p05_clearance_m": 9.480933952331542,
+          "p95_acceleration_mps2": 0.26222576835097083,
+          "tracking_rms_m": 0.07830189236649072,
+          "lateral_rms_m": 2.2007957336622805,
+          "max_altitude_m": 8.08621883392334,
+          "safety_violation": false
+        },
+        {
+          "file": "yopo_03.csv",
+          "success": true,
+          "duration_s": 75.0,
+          "final_x_m": 48.01751708984375,
+          "path_length_m": 51.25500115854892,
+          "min_clearance_m": 6.077739477157593,
+          "p05_clearance_m": 7.810253620147705,
+          "p95_acceleration_mps2": 0.34053506064966765,
+          "tracking_rms_m": 0.06697650975704417,
+          "lateral_rms_m": 2.5784125178944786,
+          "max_altitude_m": 8.072992324829102,
+          "safety_violation": false
+        }
+      ],
+      "success": {
+        "count": 2,
+        "rate": 0.6666666666666666,
+        "wilson_ci95": [
+          0.2076549551264879,
+          0.9385096847238394
+        ]
+      },
+      "safety_rate": {
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.43849391955098227,
+          1.0
+        ]
+      },
+      "duration_s": {
+        "mean": 96.3,
+        "std": 41.030354617039315
+      },
+      "path_length_m": {
+        "mean": 51.13528621902867,
+        "std": 0.11716243587249256
+      },
+      "min_clearance_m": {
+        "mean": 5.335645755132039,
+        "std": 0.646954988961575
+      },
+      "final_x_m": {
+        "mean": 47.32923889160156,
+        "std": 1.1799008730597607
+      },
+      "tracking_rms_m": {
+        "mean": 0.07126767553769846,
+        "std": 0.006140791447534003
+      }
+    }
+  },
+  "corridor": {
+    "yopo": {
+      "duration_s": {
+        "mean": 86.9904,
+        "std": 4.782474338666132,
+        "ci95": [
+          83.2304,
+          90.58000000000001
+        ]
+      },
+      "min_clearance_m": {
+        "mean": 0.9531283676624298,
+        "std": 0.34828589207367394,
+        "ci95": [
+          0.6746400535106658,
+          1.2316166818141938
+        ]
+      },
+      "lateral_rms_m": {
+        "mean": 1.5406824284008196,
+        "std": 0.2700191394033339,
+        "ci95": [
+          1.3093945645272496,
+          1.7586956850753044
+        ]
+      },
+      "max_altitude_m": {
+        "mean": 8.060407257080078,
+        "std": 0.00818109829442287,
+        "ci95": [
+          8.053338241577148,
+          8.066287612915039
+        ]
+      },
+      "p95_acceleration_mps2": {
+        "mean": 0.3458261250975155,
+        "std": 0.02190065838994868,
+        "ci95": [
+          0.32898193058469993,
+          0.36190869506160295
+        ]
+      },
+      "p95_jerk_mps3": {
+        "mean": 0.49395789983218075,
+        "std": 0.042006811229678344,
+        "ci95": [
+          0.4632696460232273,
+          0.528176622217934
+        ]
+      },
+      "tracking_rms_m": {
+        "mean": 0.063663874553163,
+        "std": 0.001277380394906168,
+        "ci95": [
+          0.0627380781012166,
+          0.06474055566048695
+        ]
+      },
+      "success": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      },
+      "safety_violation": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      }
+    },
+    "shield": {
+      "duration_s": {
+        "mean": 50.089600000000004,
+        "std": 1.2501571101265645,
+        "ci95": [
+          49.2384,
+          51.239999999999995
+        ]
+      },
+      "min_clearance_m": {
+        "mean": 5.60070948600769,
+        "std": 0.6719884978441671,
+        "ci95": [
+          5.064691591262817,
+          6.100107860565186
+        ]
+      },
+      "lateral_rms_m": {
+        "mean": 0.7010234282650452,
+        "std": 0.01521093932567409,
+        "ci95": [
+          0.6903544178698914,
+          0.7127567386276343
+        ]
+      },
+      "max_altitude_m": {
+        "mean": 6.631965160369873,
+        "std": 0.015007703458073856,
+        "ci95": [
+          6.620807838439942,
+          6.6431221008300785
+        ]
+      },
+      "p95_acceleration_mps2": {
+        "mean": 0.9535382566838321,
+        "std": 0.023515251452066593,
+        "ci95": [
+          0.9343307699386069,
+          0.9704998056308716
+        ]
+      },
+      "p95_jerk_mps3": {
+        "mean": 1.086461293148755,
+        "std": 0.07595055632416428,
+        "ci95": [
+          1.028422949738626,
+          1.143309471056605
+        ]
+      },
+      "tracking_rms_m": {
+        "mean": 0.33869131548141096,
+        "std": 0.006394013191438754,
+        "ci95": [
+          0.3329860362483346,
+          0.3420149168695116
+        ]
+      },
+      "success": {
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.5655085052479191,
+          1.0000000000000002
+        ]
+      },
+      "safety_violation": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          -2.7755575615628914e-17,
+          0.43449149475208104
+        ]
+      }
+    }
+  },
+  "intersection": {
+    "uncoordinated": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 0,
+      "trials": [
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/uncoordinated_01.csv",
+          "completion_time": 20.248,
+          "minimum_clearance": 0.5645520290812863,
+          "unsafe_exposure": 4.1,
+          "yield_time": 0.0,
+          "throughput": 5.926511260371394,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/uncoordinated_02.csv",
+          "completion_time": 20.552,
+          "minimum_clearance": 0.5848086653429888,
+          "unsafe_exposure": 3.4480000000000004,
+          "yield_time": 0.0,
+          "throughput": 5.838847800700662,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/uncoordinated_03.csv",
+          "completion_time": 19.9,
+          "minimum_clearance": 0.5420994746137344,
+          "unsafe_exposure": 3.751999999999999,
+          "yield_time": 0.0,
+          "throughput": 6.030150753768845,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/uncoordinated_04.csv",
+          "completion_time": 20.400000000000002,
+          "minimum_clearance": 0.46453483696935693,
+          "unsafe_exposure": 3.0,
+          "yield_time": 0.0,
+          "throughput": 5.88235294117647,
+          "completed": true,
+          "safe": false
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/uncoordinated_05.csv",
+          "completion_time": 20.552000000000003,
+          "minimum_clearance": 0.44414506561962336,
+          "unsafe_exposure": 4.1,
+          "yield_time": 0.0,
+          "throughput": 5.838847800700661,
+          "completed": true,
+          "safe": false
+        }
+      ],
+      "completion_time": {
+        "mean": 20.3304,
+        "std": 0.2716,
+        "median": 20.4,
+        "min": 19.9,
+        "max": 20.552
+      },
+      "minimum_clearance": {
+        "mean": 0.52,
+        "std": 0.0623,
+        "median": 0.5421,
+        "min": 0.4441,
+        "max": 0.5848
+      },
+      "unsafe_exposure": {
+        "mean": 3.68,
+        "std": 0.4675,
+        "median": 3.752,
+        "min": 3.0,
+        "max": 4.1
+      },
+      "yield_time": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "throughput": {
+        "mean": 5.9033,
+        "std": 0.0797,
+        "median": 5.8824,
+        "min": 5.8388,
+        "max": 6.0302
+      }
+    },
+    "coordinated": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "trials": [
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/coordinated_01.csv",
+          "completion_time": 30.0,
+          "minimum_clearance": 7.925264069977229,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.352,
+          "throughput": 4.0,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/coordinated_02.csv",
+          "completion_time": 30.0,
+          "minimum_clearance": 7.800462983878961,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.352,
+          "throughput": 4.0,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/coordinated_03.csv",
+          "completion_time": 30.3,
+          "minimum_clearance": 7.863713014889732,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.600000000000001,
+          "throughput": 3.9603960396039604,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/coordinated_04.csv",
+          "completion_time": 30.3,
+          "minimum_clearance": 7.784596894355817,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.600000000000001,
+          "throughput": 3.9603960396039604,
+          "completed": true,
+          "safe": true
+        },
+        {
+          "path": "results/03_双机交汇场景/原始数据/批量试验/coordinated_05.csv",
+          "completion_time": 30.152,
+          "minimum_clearance": 7.796741446330026,
+          "unsafe_exposure": 0.0,
+          "yield_time": 9.552,
+          "throughput": 3.979835500132661,
+          "completed": true,
+          "safe": true
+        }
+      ],
+      "completion_time": {
+        "mean": 30.1504,
+        "std": 0.15,
+        "median": 30.152,
+        "min": 30.0,
+        "max": 30.3
+      },
+      "minimum_clearance": {
+        "mean": 7.8342,
+        "std": 0.0595,
+        "median": 7.8005,
+        "min": 7.7846,
+        "max": 7.9253
+      },
+      "unsafe_exposure": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "yield_time": {
+        "mean": 9.4912,
+        "std": 0.1286,
+        "median": 9.552,
+        "min": 9.352,
+        "max": 9.6
+      },
+      "throughput": {
+        "mean": 3.9801,
+        "std": 0.0198,
+        "median": 3.9798,
+        "min": 3.9604,
+        "max": 4.0
+      }
+    }
+  },
+  "robustness": {
+    "moderate": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "completion_time_s": {
+        "mean": 31.740000000000002,
+        "std": 0.2955537176216875
+      },
+      "minimum_clearance_m": {
+        "mean": 8.017484709584876,
+        "std": 0.2592104729398725,
+        "min": 7.68156924522498
+      },
+      "decision_range_rmse_m": {
+        "mean": 0.2908335536209783,
+        "std": 0.006857662180764873
+      },
+      "maximum_observation_error_m": {
+        "mean": 0.8852927021271046,
+        "max": 0.9519114481392279
+      }
+    },
+    "severe": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "completion_time_s": {
+        "mean": 32.1096,
+        "std": 0.3449823183874795
+      },
+      "minimum_clearance_m": {
+        "mean": 8.517308044476902,
+        "std": 0.2662143297550011,
+        "min": 8.085455303861552
+      },
+      "decision_range_rmse_m": {
+        "mean": 0.6956546588933117,
+        "std": 0.03366776591065776
+      },
+      "maximum_observation_error_m": {
+        "mean": 2.277383114031681,
+        "max": 2.4518821142965344
+      }
+    }
+  }
+}

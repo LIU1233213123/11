@@ -13,6 +13,8 @@
 
 详细成果位置见[成果分类说明](docs/成果分类说明.md)，最终手动截图流程见[手动仿真与截图指南](docs/手动仿真与截图指南.md)。城市场景批量结果见[城市静态重复试验结果](docs/城市静态重复试验结果.md)。
 
+三个场景的统一指标和报告表述见[项目总览结果](docs/项目总览结果.md)，总览图位于`results/项目总览图.png`和`results/项目总览图.pdf`。
+
 ## 二、编译与环境检查
 
 新开终端后执行：
@@ -82,6 +84,14 @@ python3 tools/plot_city_batch.py \
 ```
 
 当前城市批量结果为：基线3/3完成，YOPO 2/3完成、1次超时。超时记录保留在原始数据中，并在统计图和中文结果说明中明确标注。
+
+重新生成项目总览图：
+
+```bash
+python3 tools/plot_project_overview.py \
+  --output 'results/项目总览图.png' \
+  --summary-output 'results/项目总览指标.json'
+```
 
 ## 四、窄通道场景
 

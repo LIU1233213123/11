@@ -62,6 +62,7 @@ def configure(doc, title):
         style = doc.styles[style_name]
         style.font.name = 'Noto Sans CJK SC'; style._element.rPr.rFonts.set(qn('w:eastAsia'), 'Noto Sans CJK SC')
         style.font.size = Pt(size); style.font.color.rgb = RGBColor(*color); style.font.bold = True
+        style.paragraph_format.keep_with_next = True
 
 
 def add_inline(paragraph, text):
@@ -97,7 +98,7 @@ def add_table(doc, lines):
 def build(source, output, header_title):
     doc = Document(); configure(doc, header_title)
     lines = source.read_text(encoding='utf-8').splitlines()
-    i = 0
+    i = 0; figure_number = 0
     while i < len(lines):
         line = lines[i].rstrip()
         if not line:
@@ -109,11 +110,12 @@ def build(source, output, header_title):
             add_table(doc, table_lines); continue
         image_match = re.match(r'!\[([^]]*)\]\(([^)]+)\)', line)
         if image_match:
+            figure_number += 1
             caption, relative = image_match.groups()
             path = (source.parent / relative).resolve()
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run().add_picture(str(path), width=Cm(16.0))
-            cap = doc.add_paragraph('图：' + caption); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cap = doc.add_paragraph('图{}  {}'.format(figure_number, caption)); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
             set_run_font(cap.runs[0], size=9, color=(80, 90, 100))
             i += 1; continue
         if line.startswith('# '):

@@ -186,6 +186,8 @@ python3 tools/plot_intersection_robustness.py \
 
 鲁棒性试验结果见[交汇扰动鲁棒性结果](docs/交汇扰动鲁棒性结果.md)。
 
+动态视觉重复试验结果见[动态视觉重复试验结果](docs/动态视觉重复试验结果.md)，对应5次CSV、统计图和JSON均位于双机交汇结果目录。
+
 ## 六、停止仿真
 
 正常停止时在启动launch的终端按`Ctrl+C`，等待PX4和Gazebo全部退出。确认命令：

@@ -172,6 +172,20 @@ python3 tools/plot_intersection_batch.py \
 
 当前有无协调对照已完成每种配置5次工程验证；动态视觉评价仍为单次终验。最终报告建议将关键配置扩展到每组10次。
 
+运行延迟与观测噪声鲁棒性试验：
+
+```bash
+python3 tools/run_intersection_robustness.py --runs 5 \
+  --output-dir 'results/03_双机交汇场景/原始数据/鲁棒性试验'
+
+python3 tools/plot_intersection_robustness.py \
+  'results/03_双机交汇场景/原始数据/鲁棒性试验' \
+  --output 'results/03_双机交汇场景/图表/intersection_robustness_statistics.png' \
+  --summary-output 'results/03_双机交汇场景/指标/intersection_robustness_statistics_summary.json'
+```
+
+鲁棒性试验结果见[交汇扰动鲁棒性结果](docs/交汇扰动鲁棒性结果.md)。
+
 ## 六、停止仿真
 
 正常停止时在启动launch的终端按`Ctrl+C`，等待PX4和Gazebo全部退出。确认命令：

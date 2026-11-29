@@ -63,6 +63,7 @@ def run_trial(profile_name, index, output_dir, timeout, settle_time):
 def main():
     parser = argparse.ArgumentParser(description='双机交汇扰动鲁棒性批量试验')
     parser.add_argument('--runs', type=int, default=5, help='每种扰动运行次数')
+    parser.add_argument('--start-index', type=int, default=1, help='试验编号起点')
     parser.add_argument('--profiles', nargs='+', choices=sorted(PROFILES),
                         default=['moderate', 'severe'])
     parser.add_argument('--output-dir',
@@ -77,7 +78,7 @@ def main():
 
     failures = []
     for profile in args.profiles:
-        for index in range(1, args.runs + 1):
+        for index in range(args.start_index, args.start_index + args.runs):
             if not run_trial(profile, index, output_dir, args.timeout, args.settle_time):
                 failures.append('{}_{:02d}'.format(profile, index))
     print('鲁棒性试验结束：共{}次，失败{}次。'.format(

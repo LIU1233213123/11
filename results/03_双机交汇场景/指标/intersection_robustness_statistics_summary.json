@@ -1,0 +1,49 @@
+{
+  "profiles": {
+    "moderate": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "completion_time_s": {
+        "mean": 31.740000000000002,
+        "std": 0.2955537176216875
+      },
+      "minimum_clearance_m": {
+        "mean": 8.017484709584876,
+        "std": 0.2592104729398725,
+        "min": 7.68156924522498
+      },
+      "decision_range_rmse_m": {
+        "mean": 0.2908335536209783,
+        "std": 0.006857662180764873
+      },
+      "maximum_observation_error_m": {
+        "mean": 0.8852927021271046,
+        "max": 0.9519114481392279
+      }
+    },
+    "severe": {
+      "runs": 5,
+      "completed_runs": 5,
+      "safe_runs": 5,
+      "completion_time_s": {
+        "mean": 32.1096,
+        "std": 0.3449823183874795
+      },
+      "minimum_clearance_m": {
+        "mean": 8.517308044476902,
+        "std": 0.2662143297550011,
+        "min": 8.085455303861552
+      },
+      "decision_range_rmse_m": {
+        "mean": 0.6956546588933117,
+        "std": 0.03366776591065776
+      },
+      "maximum_observation_error_m": {
+        "mean": 2.277383114031681,
+        "max": 2.4518821142965344
+      }
+    }
+  },
+  "threshold_m": 2.5
+}
